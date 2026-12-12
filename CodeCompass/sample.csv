@@ -1,0 +1,65 @@
+date,topic,difficulty,minutes,retries,outcome
+2026-11-01,Arrays,1000,20,0,solved
+2026-11-01,Sorting,1100,20,0,solved
+2026-11-01,Binary Search,1200,20,0,solved
+2026-11-01,Recursion,1300,55,3,abandoned
+2026-11-01,Memoization,1400,55,3,abandoned
+2026-11-01,Dynamic Programming,1500,55,3,abandoned
+2026-11-01,Graphs,1600,55,3,abandoned
+2026-11-01,Shortest Paths,1700,55,3,abandoned
+2026-11-02,Arrays,1000,20,0,solved
+2026-11-02,Sorting,1100,20,0,solved
+2026-11-02,Binary Search,1200,20,0,solved
+2026-11-02,Recursion,1300,55,3,failed
+2026-11-02,Memoization,1400,55,3,failed
+2026-11-02,Dynamic Programming,1500,55,3,failed
+2026-11-02,Graphs,1600,55,3,failed
+2026-11-02,Shortest Paths,1700,20,0,solved
+2026-11-03,Arrays,1000,20,0,solved
+2026-11-03,Sorting,1100,20,0,solved
+2026-11-03,Binary Search,1200,20,0,solved
+2026-11-03,Recursion,1300,55,3,failed
+2026-11-03,Memoization,1400,55,3,failed
+2026-11-03,Dynamic Programming,1500,55,3,failed
+2026-11-03,Graphs,1600,20,0,solved
+2026-11-03,Shortest Paths,1700,20,0,solved
+2026-11-04,Arrays,1000,20,0,solved
+2026-11-04,Sorting,1100,20,0,solved
+2026-11-04,Binary Search,1200,55,3,abandoned
+2026-11-04,Recursion,1300,55,3,abandoned
+2026-11-04,Memoization,1400,55,3,abandoned
+2026-11-04,Dynamic Programming,1500,20,0,solved
+2026-11-04,Graphs,1600,20,0,solved
+2026-11-04,Shortest Paths,1700,20,0,solved
+2026-11-05,Arrays,1000,20,0,solved
+2026-11-05,Sorting,1100,20,0,solved
+2026-11-05,Binary Search,1200,55,3,failed
+2026-11-05,Recursion,1300,55,3,failed
+2026-11-05,Memoization,1400,20,0,solved
+2026-11-05,Dynamic Programming,1500,55,3,failed
+2026-11-05,Graphs,1600,20,0,solved
+2026-11-05,Shortest Paths,1700,55,3,failed
+2026-11-06,Arrays,1000,20,0,solved
+2026-11-06,Sorting,1100,20,0,solved
+2026-11-06,Binary Search,1200,55,3,failed
+2026-11-06,Recursion,1300,20,0,solved
+2026-11-06,Memoization,1400,20,0,solved
+2026-11-06,Dynamic Programming,1500,55,3,failed
+2026-11-06,Graphs,1600,20,0,solved
+2026-11-06,Shortest Paths,1700,55,3,failed
+2026-11-07,Arrays,1000,20,0,solved
+2026-11-07,Sorting,1100,55,3,abandoned
+2026-11-07,Binary Search,1200,20,0,solved
+2026-11-07,Recursion,1300,20,0,solved
+2026-11-07,Memoization,1400,55,3,abandoned
+2026-11-07,Dynamic Programming,1500,55,3,abandoned
+2026-11-07,Graphs,1600,20,0,solved
+2026-11-07,Shortest Paths,1700,55,3,abandoned
+2026-11-08,Arrays,1000,20,0,solved
+2026-11-08,Sorting,1100,20,0,solved
+2026-11-08,Binary Search,1200,20,0,solved
+2026-11-08,Recursion,1300,20,0,solved
+2026-11-08,Memoization,1400,55,3,failed
+2026-11-08,Dynamic Programming,1500,55,3,failed
+2026-11-08,Graphs,1600,55,3,failed
+2026-11-08,Shortest Paths,1700,55,3,failed
