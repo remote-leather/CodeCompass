@@ -12,6 +12,15 @@ python -m streamlit run app.py
 ```
 Open the local URL printed in the terminal (usually localhost:8501). Stop with Ctrl+C. If `python` is not recognised, try `py`.
 
+## Deploy on Streamlit Community Cloud
+1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. Click **Create app** → **Deploy a public app from GitHub**.
+3. Use these settings:
+   - **Repository:** `remote-leather/CodeCompass`
+   - **Branch:** `main`
+   - **Main file path:** `CodeCompass/app.py`
+4. Click **Deploy!**
+
 ## Demo for judges
 1. Open the dashboard with the included synthetic history.
 2. Show weak recursion and dynamic programming scores.
