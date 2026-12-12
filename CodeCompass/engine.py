@@ -265,6 +265,45 @@ def study_plan_markdown(plan):
     return '\n'.join(lines)
 
 
+def evaluate_milestones(df, m):
+    """Compute concrete learning milestones from practice history and mastery."""
+    solved = int((df.outcome == 'solved').sum())
+    clean_solves = int(((df.outcome == 'solved') & (df.retries == 0)).sum())
+    mastered = int(((m['Mastery'].fillna(0) >= 75) & (m['Attempts'] >= 3)).sum())
+    active_days = int(df['date'].dt.normalize().nunique())
+    foundations = all(
+        (m.loc[t, 'Attempts'] >= 3 and (m.loc[t, 'Mastery'] or 0) >= 75)
+        for t in ('Arrays', 'Sorting')
+    )
+    return [
+        {
+            'title': 'First 10 Solves',
+            'progress': f'{min(solved, 10)}/10 solved',
+            'achieved': solved >= 10,
+        },
+        {
+            'title': 'Clean Solve',
+            'progress': f'{clean_solves} zero-retry solves',
+            'achieved': clean_solves >= 1,
+        },
+        {
+            'title': 'Foundations Solid',
+            'progress': 'Arrays & Sorting ≥75 mastery',
+            'achieved': foundations,
+        },
+        {
+            'title': 'Halfway Mastered',
+            'progress': f'{mastered}/{len(TOPICS)} topics mastered',
+            'achieved': mastered >= len(TOPICS) // 2,
+        },
+        {
+            'title': 'Consistent Cadence',
+            'progress': f'{active_days}/5 active study days',
+            'achieved': active_days >= 5,
+        },
+    ]
+
+
 def progress_over_time(df):
     """Compute daily and cumulative success rate progression over time."""
     if df.empty:

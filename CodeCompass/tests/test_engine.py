@@ -115,13 +115,18 @@ class TestEngine(unittest.TestCase):
 
         sample_path = Path(__file__).resolve().parents[1] / 'sample.csv'
         df = engine.validate(pd.read_csv(sample_path))
-        rm = engine.roadmap(engine.metrics(df))
+        m = engine.metrics(df)
+        rm = engine.roadmap(m)
         plan = engine.generate_study_plan(rm, daily_minutes=75, days=5)
         self.assertEqual(len(plan), 5)
         self.assertEqual(plan[0]['Problems'], 3)
         md = engine.study_plan_markdown(plan)
         self.assertIn('# CodeCompass Personalised Study Plan', md)
         self.assertIn('Day 1:', md)
+
+        milestones = engine.evaluate_milestones(df, m)
+        self.assertEqual(len(milestones), 5)
+        self.assertTrue(any(ms['achieved'] for ms in milestones))
 
     def test_progress_over_time(self):
         self.assertTrue(engine.progress_over_time(pd.DataFrame(columns=engine.COLUMNS)).empty)

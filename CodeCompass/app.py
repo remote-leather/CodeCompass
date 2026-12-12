@@ -10,6 +10,7 @@ from engine import (
     COLUMNS,
     MISTAKE_TYPES,
     TOPICS,
+    evaluate_milestones,
     fetch_codeforces_history,
     generate_study_plan,
     metrics,
@@ -293,61 +294,17 @@ with t1:
         st.altair_chart(bars + threshold, width='stretch')
 
     with col_right:
-        st.subheader('Outcome & Mistake Breakdown')
-        outcome_counts = df['outcome'].value_counts().rename_axis('Outcome').reset_index(name='Count')
-        outcome_chart = (
-            alt.Chart(outcome_counts)
-            .mark_arc(innerRadius=46, outerRadius=78)
-            .encode(
-                theta=alt.Theta('Count:Q'),
-                color=alt.Color(
-                    'Outcome:N',
-                    scale=alt.Scale(
-                        domain=['solved', 'failed', 'abandoned'],
-                        range=['#10b981', '#ef4444', '#f59e0b'],
-                    ),
-                    legend=alt.Legend(orient='bottom', title=None),
-                ),
-                tooltip=['Outcome:N', 'Count:Q'],
-            )
-            .properties(height=180)
-        )
-        st.altair_chart(outcome_chart, width='stretch')
-
-        mistakes_only = df[df['mistake_type'] != 'none']
-        if mistakes_only.empty:
-            st.info('No mistake tags recorded yet. Import from Codeforces or tag failed attempts in the sidebar.')
-        else:
-            m_counts = mistakes_only['mistake_type'].value_counts().rename_axis('Mistake').reset_index(name='Count')
-            m_bar = (
-                alt.Chart(m_counts)
-                .mark_bar(cornerRadiusEnd=5, color='#4f46e5', height=18)
-                .encode(
-                    x=alt.X('Count:Q', title='Occurrences'),
-                    y=alt.Y('Mistake:N', sort='-x', title=None),
-                    tooltip=['Mistake:N', 'Count:Q'],
-                )
-                .properties(height=120)
-            )
-            st.altair_chart(m_bar, width='stretch')
-
-    st.subheader('Difficulty vs. Time-to-Solve Diagnostics')
-    scatter = (
-        alt.Chart(df)
-        .mark_circle(size=75, opacity=0.78)
-        .encode(
-            x=alt.X('difficulty:Q', scale=alt.Scale(zero=False), title='Problem Rating'),
-            y=alt.Y('minutes:Q', title='Time Spent (min)'),
-            color=alt.Color(
-                'outcome:N',
-                scale=alt.Scale(domain=['solved', 'failed', 'abandoned'], range=['#10b981', '#ef4444', '#f59e0b']),
-                legend=alt.Legend(orient='bottom', title=None),
-            ),
-            tooltip=['topic:N', 'difficulty:Q', 'minutes:Q', 'retries:Q', 'outcome:N', 'mistake_type:N'],
-        )
-        .properties(height=240)
-    )
-    st.altair_chart(scatter, width='stretch')
+        st.subheader('Milestones')
+        milestones = evaluate_milestones(df, m)
+        milestone_rows = [
+            {
+                'Milestone': ms['title'],
+                'Status': 'Achieved' if ms['achieved'] else 'In progress',
+                'Progress': ms['progress'],
+            }
+            for ms in milestones
+        ]
+        st.dataframe(pd.DataFrame(milestone_rows), width='stretch', hide_index=True)
 
     st.subheader('Detailed Topic Metrics')
     st.dataframe(
